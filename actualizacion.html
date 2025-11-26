@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización y regulación de contabilidad | EQUS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap">
+    <link rel="icon" type="image/png" href="IMG/equs.png">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f4f8fb;
+            color: #1a237e;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #303f9f;
+            padding: 10px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+        }
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+        .nav-menu li a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+        .nav-menu li a:hover {
+            color: #90caf9;
+        }
+        .nav-toggle {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* HEADER */
+        .hero {
+            background: linear-gradient(135deg, #6771e3, #3f51b5);
+            color: #fff;
+            padding: 40px 20px 60px 20px;
+        }
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .hero h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+        .hero p {
+            margin: 0 0 15px 0;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        .hero-cta {
+            display: inline-block;
+            margin-top: 10px;
+            background: #ffb74d;
+            color: #1a237e;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        .hero-cta:hover {
+            background: #ffa726;
+        }
+        .hero-img {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            overflow: hidden;
+        }
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* CONTENIDO */
+        .container {
+            max-width: 1100px;
+            margin: -30px auto 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(26, 35, 126, 0.10);
+            padding: 24px 22px;
+            margin-bottom: 22px;
+        }
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        .card h3 {
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+        .pill-title {
+            display: inline-block;
+            background: #e3e8fa;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 18px;
+        }
+
+        .resumen {
+            font-size: 0.95em;
+            color: #3949ab;
+        }
+
+        .cta-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg,#3949ab,#1e88e5);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        .cta-primary:hover {
+            filter: brightness(1.05);
+        }
+        .cta-secondary {
+            font-size: 0.9em;
+        }
+
+        /* FAQ */
+        details {
+            margin-bottom: 8px;
+            border-radius: 10px;
+            background: #f4f6ff;
+            padding: 10px 12px;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* FOOTER SIMPLE */
+        footer {
+            text-align: center;
+            font-size: 0.85em;
+            color: #546e7a;
+            padding: 15px 10px 25px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-menu {
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #303f9f;
+                flex-direction: column;
+                align-items: center;
+                display: none;
+                padding: 15px 0;
+            }
+            .nav-menu li {
+                margin: 8px 0;
+            }
+            .nav-menu.show {
+                display: flex;
+                animation: menuFade .3s ease-in-out;
+            }
+            .hero {
+                padding-top: 30px;
+            }
+        }
+
+        @keyframes menuFade {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ RESPONSIVO (redirecciona al index) -->
+    <nav class="navbar">
+        <div class="nav-logo">EQUS</div>
+
+        <button class="nav-toggle" id="nav-toggle">☰</button>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="index.html#principal">Página principal</a></li>
+            <li><a href="index.html#mision">Misión</a></li>
+            <li><a href="index.html#vision">Visión</a></li>
+            <li><a href="index.html#servicios">Servicios</a></li>
+            <li><a href="index.html#contacto">Contáctanos</a></li>
+            <li><a href="index.html#ubicacion">Ubicación</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <span class="hero-tag">Servicio especializado EQUS</span>
+                <h1>Actualización y regulación de contabilidad</h1>
+                <p>
+                    Ponemos al día la contabilidad de tu negocio, corregimos errores y
+                    dejamos todo listo para cumplir con tus obligaciones fiscales sin
+                    sorpresas ni multas.
+                </p>
+                <a class="hero-cta" href="index.html#contacto">Quiero regularizar mi contabilidad</a>
+            </div>
+            <div class="hero-img">
+                <img src="IMG/contabilidad.jpg" alt="Actualización y regulación de contabilidad">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+
+        <section class="card">
+            <span class="pill-title">¿En qué consiste?</span>
+            <h2>¿Qué es la actualización y regulación de contabilidad?</h2>
+            <p class="resumen">
+                Es el proceso mediante el cual revisamos, corregimos y completamos la información
+                contable de tu empresa para que refleje de forma clara y ordenada la realidad de tu 
+                negocio y cumpla con lo que exige la ley.
+            </p>
+            <div class="info-grid">
+                <div>
+                    <h3>Situaciones comunes</h3>
+                    <ul>
+                        <li>Meses sin registrar pólizas o movimientos contables.</li>
+                        <li>Facturas emitidas/recibidas que no se encuentran en la contabilidad.</li>
+                        <li>Diferencias entre tus estados de cuenta bancarios y tus registros.</li>
+                        <li>Declaraciones presentadas con información incompleta.</li>
+                        <li>Cambios de contador sin entregar información ordenada.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>¿Qué hacemos en EQUS?</h3>
+                    <ul>
+                        <li>Revisión de CFDI emitidos y recibidos.</li>
+                        <li>Conciliación bancaria y ajuste de saldos.</li>
+                        <li>Clasificación correcta de ingresos, gastos y obligaciones.</li>
+                        <li>Regularización de cuentas contables y auxiliares.</li>
+                        <li>Preparación de papeles de trabajo y estados financieros.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <span class="pill-title">Beneficios</span>
+            <h2>¿Por qué conviene regularizar tu contabilidad?</h2>
+            <ul>
+                <li><strong>Evitas multas, recargos y requerimientos</strong> por parte de la autoridad.</li>
+                <li><strong>Conoces la situación real</strong> de tu negocio: utilidades, deudas y flujos.</li>
+                <li><strong>Tomas mejores decisiones</strong> con información clara y confiable.</li>
+                <li><strong>Facilitas trámites</strong> con bancos, inversionistas o proveedores.</li>
+                <li><strong>Duermes tranquilo</strong>, sabiendo que tus cuentas están en orden.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <span class="pill-title">Nuestro proceso</span>
+            <h2>¿Cómo trabajamos tu actualización contable?</h2>
+            <ol>
+                <li><strong>Diagnóstico inicial sin compromiso.</strong> Revisamos brevemente tu situación y el periodo a regularizar.</li>
+                <li><strong>Recopilación de información.</strong> CFDI, estados de cuenta, nóminas y demás documentos necesarios.</li>
+                <li><strong>Registro y depuración.</strong> Captura y corrección de pólizas, conciliaciones y ajustes contables.</li>
+                <li><strong>Revisión con el cliente.</strong> Te explicamos los movimientos más relevantes y los saldos finales.</li>
+                <li><strong>Entrega de resultados.</strong> Estados financieros, balanzas, auxiliares y recomendaciones.</li>
+                <li><strong>Acompañamiento posterior.</strong> Podemos continuar con tu contabilidad mes a mes para que no vuelva a acumularse.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <span class="pill-title">Requisitos</span>
+            <h2>¿Qué necesitamos de tu parte?</h2>
+            <ul>
+                <li>RFC y datos fiscales de la empresa o persona física.</li>
+                <li>Acceso o descarga de CFDI emitidos y recibidos (portal SAT o PAC).</li>
+                <li>Estados de cuenta bancarios del periodo a regularizar.</li>
+                <li>Información de nóminas (si aplica).</li>
+                <li>Declaraciones presentadas anteriormente (ISR, IVA, estatales, etc.).</li>
+            </ul>
+            <p>
+                Si no cuentas con todo al inicio, te orientamos paso a paso para obtenerlo.
+            </p>
+        </section>
+
+        <section class="card">
+            <span class="pill-title">Preguntas frecuentes</span>
+            <h2>FAQ sobre actualización de contabilidad</h2>
+
+            <details>
+                <summary>¿De cuántos meses o años pueden actualizar mi contabilidad?</summary>
+                <p>Podemos revisar y regularizar desde unos cuantos meses hasta varios ejercicios, dependiendo de tus necesidades y de la información disponible.</p>
+            </details>
+
+            <details>
+                <summary>¿Es necesario cambiar de contador?</summary>
+                <p>No es obligatorio. Podemos trabajar el proceso de regulación y, si lo deseas, después coordinar la entrega de información a tu contador actual.</p>
+            </details>
+
+            <details>
+                <summary>¿Pueden ayudarme también con las declaraciones atrasadas?</summary>
+                <p>Sí. Una vez que la contabilidad está actualizada, podemos revisar y presentar las declaraciones que hagan falta, o corregir las ya presentadas.</p>
+            </details>
+
+            <details>
+                <summary>¿Cuánto tarda el proceso?</summary>
+                <p>Depende del volumen de información y del tiempo atrasado. En el diagnóstico inicial te damos una estimación aproximada.</p>
+            </details>
+        </section>
+
+        <section class="card" id="contacto">
+            <span class="pill-title">Agenda tu diagnóstico</span>
+            <h2>¿Listo para poner tu contabilidad al día?</h2>
+            <p>
+                Cuéntanos brevemente tu situación y con gusto te contactamos para ofrecerte una propuesta
+                acorde a las necesidades de tu negocio.
+            </p>
+            <div class="cta-box">
+                <a class="cta-primary" href="index.html#contacto">Ir al formulario de contacto</a>
+                <span class="cta-secondary">También puedes escribirnos directamente desde la página principal.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        EQUS Despacho Contable Administrativo y Fiscal · Actualización y regulación de contabilidad
+    </footer>
+
+    <script>
+        // Menú hamburguesa
+        const navToggle = document.getElementById("nav-toggle");
+        const navMenu   = document.getElementById("nav-menu");
+
+        navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("show");
+        });
+    </script>
+</body>
+</html>
